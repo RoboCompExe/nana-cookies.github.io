@@ -104,10 +104,6 @@ body {
   line-height: 1.5;
 }
 
-    .music-widget {
-  display: none !important;
-    }
-
 /* Screen-reader / hidden radio controls */
 .state-radio,
 .theme-radio,
@@ -1620,41 +1616,6 @@ body {
 
     <!-- Top Bar: Persistent "Aweedak" Music Player & Theme Dots -->
     <header class="top-bar">
-      <div class="music-widget" aria-label="Pemutar lagu Aweedak">
-        <div class="music-row">
-          <div class="cookie-vinyl is-paused" id="cookieVinyl" aria-hidden="true">
-            <span class="chip"></span>
-            <span class="chip"></span>
-            <span class="chip"></span>
-            <span class="chip"></span>
-            <span class="vinyl-hole"></span>
-          </div>
-          <div class="music-meta">
-            <div class="music-title-line">
-              <span class="music-title">Aweedak</span>
-              <span class="music-ar" lang="ar" dir="rtl">أوعدك</span>
-            </div>
-            <span class="music-sub" id="musicStatus">Otomatis diputar saat klik “Lanjut” ✨</span>
-          </div>
-          <div class="eq-bars is-paused" id="eqBars" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <button class="music-toggle-btn" id="musicToggleBtn" type="button" aria-label="Bisukan atau putar ulang lagu">
-            🎵 Auto
-          </button>
-        </div>
-        <audio class="audio-el" id="bgMusic" loop preload="auto" aria-label="Audio Aweedak">
-          <source src="aweedak.mp3" type="audio/mpeg" />
-        </audio>
-        <details class="music-help">
-          <summary>🎶 Cara pasang file lagu Aweedak</summary>
-          <div class="music-help-body">
-            Simpan file MP3 lagu kamu dengan nama <code>aweedak.mp3</code> di folder yang sama dengan <code>index.html</code>. Saat user klik <strong>Lanjut</strong>, musik langsung berputar otomatis! Atau dengarkan di
-            <a href="https://www.youtube.com/watch?v=GW6zX-nxB3o" target="_blank" rel="noopener noreferrer">YouTube (Wael Jassar — Aweedak)</a>.
-          </div>
-        </details>
-      </div>
-
       <div class="theme-switcher" role="group" aria-label="Pilih warna pastel">
         <span class="theme-label">Tema</span>
         <label class="theme-dot dot-cream" for="theme-cream" title="Cream Cookie" aria-label="Tema Cream Cookie"></label>
@@ -2440,6 +2401,21 @@ document.addEventListener("DOMContentLoaded", function () {
       once: true
     });
   });
+});
+  </script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const music = document.getElementById("bgMusic");
+
+  if (music) {
+    music.volume = 0.7;
+
+    music.play().catch(() => {
+      document.addEventListener("click", function () {
+        music.play().catch(console.error);
+      }, { once: true });
+    });
+  }
 });
   </script>
   </script>
